@@ -1,0 +1,32 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "127.0.0.1:8093:80"
+    volumes:
+      - ./backend/public:/var/www/html
+      - ./backend/lib:/var/www/lib:ro
+    environment:
+      DB_HOST: mariadb
+      DB_NAME: bingo
+      DB_USER: bingo_app
+      DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:-}
+    depends_on:
+      - mariadb
+
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: bingo
+      MARIADB_USER: bingo_app
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Define DB_ROOT_PASSWORD}
+    volumes:
+      - maria_data:/var/lib/mysql
+
+volumes:
+  maria_data:
