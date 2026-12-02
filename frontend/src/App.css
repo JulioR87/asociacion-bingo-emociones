@@ -1,0 +1,277 @@
+.app-shell {
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--bg-emocion, #121316);
+  color: #f4f4f6;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: background 0.3s ease;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto 20px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.subtitulo,
+.meta-partida {
+  margin: 4px 0 0;
+  color: #cfd3dc;
+  font-size: 0.92rem;
+}
+
+.panel {
+  max-width: 960px;
+  margin: 0 auto 20px;
+  padding: 18px;
+  background: rgba(16, 18, 24, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+}
+
+.auth-panel {
+  max-width: 460px;
+}
+
+.tabs-auth {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tabs-auth button {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #555;
+  background: #1d2029;
+  color: #f4f4f6;
+  cursor: pointer;
+}
+
+.tabs-auth button.activo {
+  background: var(--accent-emocion, #d4af37);
+  color: #111;
+  font-weight: 700;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-stack label,
+.grid-config label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+input,
+select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #5a6072;
+  background: #0d0f14;
+  color: #ffffff;
+}
+
+.grid-config {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.emociones-activas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.etiqueta-texto,
+.badge-estado {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-emocion, #d4af37);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.85rem;
+}
+
+.badge-estado.activo-ok {
+  background: #1f5133;
+  border-color: #69db7c;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.badge-estado.activo-fin {
+  background: #5c2026;
+  border-color: #ff8787;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.acciones-fila,
+.cabecera-partida,
+.cabecera-seccion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-primario,
+.btn-secundario {
+  padding: 9px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--accent-emocion, #d4af37);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primario {
+  background: var(--accent-emocion, #d4af37);
+  color: #111111;
+}
+
+.btn-secundario {
+  background: #1b1f2a;
+  color: #f4f4f6;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.estado-vivo {
+  max-width: 960px;
+  margin: 0 auto 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 4px solid var(--accent-emocion, #d4af37);
+}
+
+.msg-ok {
+  color: #8ce99a;
+  margin-top: 10px;
+}
+
+.msg-error {
+  max-width: 960px;
+  margin: 10px auto;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(204, 0, 0, 0.2);
+  border: 1px solid #ff6b6b;
+  color: #ffc9c9;
+}
+
+.cancion-actual {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.carton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.casilla-bingo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px;
+  text-align: left;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: #171a23;
+  color: #f4f4f6;
+  cursor: pointer;
+}
+
+.casilla-bingo.sorteada {
+  border-color: var(--accent-emocion, #ffd43b);
+}
+
+.casilla-bingo.marcada {
+  background: #1d3b2b;
+  border-color: #69db7c;
+}
+
+.casilla-pos,
+.casilla-tags {
+  font-size: 0.78rem;
+  color: #cfd3dc;
+}
+
+.casilla-titulo {
+  font-size: 1rem;
+}
+
+.casilla-artista {
+  font-size: 0.88rem;
+  color: #e2e6f0;
+}
+
+.casilla-estado-texto {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.lista-historial {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-historial {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell,
+  .casilla-bingo,
+  .btn-primario,
+  .btn-secundario {
+    transition: none !important;
+    animation: none !important;
+  }
+}

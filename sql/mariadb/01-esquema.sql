@@ -1,0 +1,50 @@
+CREATE DATABASE IF NOT EXISTS bingo
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE bingo;
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS partidas (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT UNSIGNED NOT NULL,
+  modo ENUM('simple', 'mix') NOT NULL DEFAULT 'simple',
+  emociones_json JSON NOT NULL,
+  temas_json JSON NOT NULL,
+  estado ENUM('active', 'finished') NOT NULL DEFAULT 'active',
+  ronda INT UNSIGNED NOT NULL DEFAULT 0,
+  version INT UNSIGNED NOT NULL DEFAULT 1,
+  request_id VARCHAR(100) NOT NULL UNIQUE,
+  linea_cantada TINYINT(1) NOT NULL DEFAULT 0,
+  bingo_cantado TINYINT(1) NOT NULL DEFAULT 0,
+  creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_partidas_usuario
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS partida_canciones (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  partida_id INT UNSIGNED NOT NULL,
+  posicion TINYINT UNSIGNED NOT NULL,
+  cancion_externa_id VARCHAR(100) NOT NULL,
+  titulo VARCHAR(200) NOT NULL,
+  artista VARCHAR(200) NOT NULL,
+  audio_path VARCHAR(255) NOT NULL DEFAULT '',
+  theme_slug VARCHAR(100) NOT NULL DEFAULT '',
+  emotion_slug VARCHAR(100) NOT NULL DEFAULT '',
+  sorteada TINYINT(1) NOT NULL DEFAULT 0,
+  marcada TINYINT(1) NOT NULL DEFAULT 0,
+  CONSTRAINT fk_partida_canciones_partida
+    FOREIGN KEY (partida_id) REFERENCES partidas(id)
+    ON DELETE CASCADE,
+  CONSTRAINT uq_partida_posicion UNIQUE (partida_id, posicion),
+  CONSTRAINT chk_posicion_rango CHECK (posicion BETWEEN 0 AND 8)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
